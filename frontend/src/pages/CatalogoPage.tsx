@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/select"
 import { SimplePagination } from "@/components/simple-pagination"
 import { api } from "@/lib/api"
+import { formatPrice } from "@/lib/utils"
 import type { Category, PaginatedResult, Service } from "@/lib/types"
 
 const PAGE_SIZE = 9
@@ -140,7 +141,10 @@ export default function CatalogoPage() {
                       <h3 className="font-serif text-xl mb-2">{service.name}</h3>
                       <p className="text-muted-foreground text-sm line-clamp-2 mb-3">{service.description}</p>
                       {service.price !== undefined && (
-                        <p className="font-medium">${service.price.toLocaleString("es-AR")}</p>
+                        <p className="font-medium">
+                          {formatPrice(service.price)}
+                          <span className="text-muted-foreground text-sm font-normal"> /hora</span>
+                        </p>
                       )}
                     </div>
                   </Link>

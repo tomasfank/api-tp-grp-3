@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 import { api, ApiError } from "@/lib/api"
+import { formatPrice } from "@/lib/utils"
 import type { Service } from "@/lib/types"
 
 export default function ServiceDetailPage() {
@@ -67,7 +68,13 @@ export default function ServiceDetailPage() {
                   {service.description}
                 </p>
                 {service.price !== undefined && (
-                  <p className="text-2xl font-medium mb-6">${service.price.toLocaleString("es-AR")}</p>
+                  <div className="mb-6">
+                    <p className="text-2xl font-medium">
+                      {formatPrice(service.price)}
+                      <span className="text-muted-foreground text-base font-normal"> / hora</span>
+                    </p>
+                    <p className="text-muted-foreground text-sm">Precio por hora de trabajo.</p>
+                  </div>
                 )}
                 {service.images.length > 1 && (
                   <div className="flex gap-3 mb-8 flex-wrap">

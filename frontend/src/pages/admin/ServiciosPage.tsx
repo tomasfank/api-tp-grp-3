@@ -22,6 +22,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { api, ApiError } from "@/lib/api";
+import { formatPrice } from "@/lib/utils";
 import type { Category, PaginatedResult, Service } from "@/lib/types";
 
 export default function ServiciosPage() {
@@ -157,9 +158,14 @@ export default function ServiciosPage() {
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    {service.price !== undefined
-                      ? `$${service.price.toLocaleString("es-AR")}`
-                      : "—"}
+                    {service.price !== undefined ? (
+                      <>
+                        {formatPrice(service.price)}
+                        <span className="text-muted-foreground text-xs"> /h</span>
+                      </>
+                    ) : (
+                      "—"
+                    )}
                   </TableCell>
                   <TableCell>
                     <Switch

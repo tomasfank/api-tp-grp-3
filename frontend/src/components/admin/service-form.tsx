@@ -138,13 +138,14 @@ export function ServiceForm({ service }: ServiceFormProps) {
       </Field>
 
       <div className="grid grid-cols-2 gap-4">
-        <Field label="Precio (opcional)" htmlFor="price">
+        <Field label="Precio por hora (opcional)" htmlFor="price">
           <Input
             id="price"
             name="price"
             type="number"
             min="0"
             step="0.01"
+            placeholder="4500"
             value={values.price}
             onChange={handleChange}
             className="rounded-xl h-12"
