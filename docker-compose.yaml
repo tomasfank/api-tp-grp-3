@@ -1,0 +1,52 @@
+# Levanta el proyecto completo (MongoDB, backend, datos de ejemplo y frontend):
+#   docker compose up --build
+# No requiere ningún archivo .env.
+
+name: vaultra
+
+services:
+  mongo:
+    image: mongo:8.3
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      MONGODB_URI: "mongodb://mongo:27017/vaultra"
+      FRONTEND_URL: "http://localhost:3001"
+      # Secreto solo para correr en local
+      JWT_SECRET: "${JWT_SECRET:-vaultra-local-dev-secret}"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  # Carga los datos de ejemplo y termina. Es idempotente.
+  seed:
+    build: ./backend
+    command: ["node", "dist/seed/seeder.js"]
+    environment:
+      MONGODB_URI: "mongodb://mongo:27017/vaultra"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3001:3001"
+    depends_on:
+      - api
+
+volumes:
+  mongo_data:
